@@ -35,7 +35,7 @@ O'rtacha (SMA 50) atrofida ±1, ±2, ±3 standart og'ish bandlari. Sham ichki ba
 ![RPB Robot](rasmlar/BRB_Robot2_chart.png)
 
 ### 👑 Über Para Makinesi
-Katta taymfreym avtomatik tanlanadi (M1–M15 → H1, M30–H4 → D1). Narx joriy H1 shamining minimumidan pastga tushsa **King Long**, maksimumidan oshsa **King Short**.
+Katta taymfreym avtomatik tanlanadi (M1–M15 → H1, M30–H4 → D1). Narx joriy katta taymfreym shamining minimumidan pastga tushsa **King Long**, maksimumidan oshsa **King Short**.
 
 ![Über Para Makinesi](rasmlar/UberParaMakinesi_EA_chart.png)
 
