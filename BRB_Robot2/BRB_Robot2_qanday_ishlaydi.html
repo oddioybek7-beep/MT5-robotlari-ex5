@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RPB Robot - qanday ishlaydi</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0c0f15;--card:#151a24;--card2:#10141c;--line:#2a3242;--text:#ecf0f7;--dim:#7a859a;--acc:#409cff;--amber:#ffb020;--green:#22c57d;--red:#f44c5c}
+body{background:var(--bg);color:var(--text);font:15px/1.55 Arial,Helvetica,sans-serif;padding:28px 20px 60px}
+.wrap{max-width:1240px;margin:0 auto}
+header{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+header .bar{width:5px;height:30px;border-radius:3px;background:var(--acc)}
+header h1{font-size:26px;letter-spacing:.5px;text-transform:uppercase}
+header .pill{margin-left:auto;font:700 11px Arial;padding:5px 12px;border-radius:20px;background:rgba(34,197,125,.15);color:var(--green);letter-spacing:.6px}
+.tag{color:var(--dim);margin:0 0 18px 19px;max-width:860px}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:18px;max-width:none}
+.summary b{color:var(--acc)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.sec{font:700 11px Arial;color:var(--acc);letter-spacing:.8px;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sec:after{content:"";flex:1;height:1px;background:var(--line)}
+.chartcard{padding:14px}
+.ctrl{display:flex;gap:6px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.ctrl button{background:var(--card2);color:var(--dim);border:1px solid var(--line);border-radius:7px;padding:6px 12px;font:700 12px Arial;cursor:pointer}
+.ctrl button:hover{color:var(--text)}
+.ctrl button.on{color:var(--acc);border-color:var(--acc);background:rgba(64,156,255,.14)}
+.ctrl .sp{flex:1}
+canvas{width:100%;height:600px;display:block;background:var(--card2);border-radius:9px;border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:8px 12px}
+.stat span{display:block;color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.stat b{font-size:18px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;color:var(--dim);font-size:12px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:18px;height:8px;border-radius:2px}
+.side{display:flex;flex-direction:column;gap:16px}
+.side .card{padding:14px}
+#steps{list-style:none;display:flex;flex-direction:column;gap:6px}
+#steps li{display:flex;gap:10px;padding:8px 10px;border-radius:9px;border:1px solid transparent;transition:background .3s,border-color .3s}
+#steps li b{flex:none;width:24px;height:24px;border-radius:7px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--dim)}
+#steps li h4{font-size:13.5px;margin-bottom:2px}
+#steps li p{font-size:12.5px;color:var(--dim);line-height:1.45}
+#steps li.on{background:rgba(64,156,255,.10);border-color:var(--acc)}
+#steps li.on b{background:var(--acc);border-color:var(--acc);color:#fff}
+#steps li.pulse{animation:pulse .9s ease-out}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(64,156,255,.55)}100%{box-shadow:0 0 0 12px rgba(64,156,255,0)}}
+#log{list-style:none;display:flex;flex-direction:column;gap:5px;min-height:230px}
+#log li{display:flex;gap:8px;align-items:flex-start;font-size:12px;animation:fade .4s}
+#log .k{flex:none;font:700 9.5px Arial;border:1px solid;border-radius:5px;padding:2px 5px;letter-spacing:.4px;margin-top:1px}
+#log .m{color:var(--text);opacity:.9}
+@keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1}}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin:26px 0 18px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.rule h3{font-size:14px;margin-bottom:6px}
+.rule p{font-size:13.5px;color:var(--dim)}
+.rule p b{color:var(--text)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.6px}
+code{font-family:Consolas,monospace;color:var(--acc);font-size:12.5px}
+.notes{margin-top:18px;color:var(--dim);font-size:13px;border-left:3px solid var(--amber);padding:8px 14px;background:var(--card);border-radius:0 9px 9px 0}
+.notes b{color:var(--amber)}
+@media (max-width:980px){.grid{grid-template-columns:1fr}canvas{height:420px}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="bar"></div><h1 id="r-name"></h1><div class="pill">JONLI NAMUNA</div></header>
+  <p class="tag" id="r-tag"></p>
+  <div class="summary" id="r-summary"></div>
+  <div class="grid">
+    <div class="card chartcard">
+      <div class="sec">Grafikda qanday ishlaydi</div>
+      <div class="ctrl">
+        <button id="b-play">❚❚ Pauza</button>
+        <button data-speed="0.5">0.5x</button><button data-speed="1" class="on">1x</button><button data-speed="2">2x</button><button data-speed="4">4x</button>
+        <span class="sp"></span>
+        <button id="b-new">↻ Yangi bozor</button>
+      </div>
+      <canvas id="chart"></canvas>
+      <div class="stats">
+        <div class="stat"><span>Ochiq bitimlar</span><b id="st-open">0</b></div>
+        <div class="stat"><span>Himoya SL</span><b id="st-be" style="color:var(--amber)">0</b></div>
+        <div class="stat"><span>Signallar</span><b id="st-sig">0</b></div>
+        <div class="stat"><span>SL/TP qochishi</span><b id="st-flee">0</b></div>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="side">
+      <div class="card"><div class="sec">Qadamlar</div><ol id="steps"></ol></div>
+      <div class="card"><div class="sec">Voqealar jurnali</div><ul id="log"></ul></div>
+    </div>
+  </div>
+  <div class="rules" id="rules"></div>
+  <div class="card" style="padding:14px 16px"><div class="sec">Asosiy sozlamalar</div><table id="settings"></table></div>
+  <div class="notes" id="notes"></div>
+</div>
+<script>
+window.ROBOT = {
+  name: 'RPB Robot (BRB_Robot2)',
+  tagline: 'Reversion Probability Bands: o\'rtacha chiziq atrofida 3 qatlam band. Narx ichki banddan tashqariga chiqib, yana ichkariga yopilsa, robot o\'rtachaga qaytishga savdo ochadi.',
+  summary: '<b>Qisqacha:</b> o\'rtacha = SMA 50, band kengligi = standart og\'ish (±1, ±2, ±3). Sham <b>pastki ichki band ostidan yana ustiga</b> yopilsa → <b>BUY</b>. Sham <b>yuqori ichki band ustidan yana ostiga</b> yopilsa → <b>SELL</b>. Robot tarixdan har band uchun "narx o\'rtachaga necha foiz holatda qaytgan" statistikasini hisoblaydi. Teskari signalda qarama-qarshi bitimlar yopiladi, eng foydalisi foydada bo\'lsa <b>himoya SL</b> bilan qoladi.',
+  prop: true, maxSide: 4, fleeStep: 4, seed: 23, vol: 0.22, spikeP: 0.007, trend: 0.9, warmBars: 160,
+  steps: [
+    ['Bandlar va statistika', 'O\'rtacha (SMA 50) va ±1, ±2, ±3 standart og\'ish bandlari chiziladi. Har band uchun 20 sham ichida o\'rtachaga qaytish foizi hisoblanadi.'],
+    ['Ichkariga qaytish = signal', 'Oldingi sham ichki banddan tashqarida, yangisi ichkarida yopildi: pastda bo\'lsa BUY, yuqorida bo\'lsa SELL.'],
+    ['Teskari tomon yopiladi', 'Qarama-qarshi bitimlar yopiladi. Eng foydalisi foydada va SL qo\'yishga joy bo\'lsa qoladi, aks holda u ham yopiladi.'],
+    ['Qolganiga himoya SL', 'Qolgan bitimga darhol SL = ochilish ± (spred + $0.02) qo\'yiladi. Bu SL qochmaydi.'],
+    ['Yangi bitim, soxta SL/TP', 'Yangi bitimga uzoqda soxta SL va TP qo\'yiladi. Narx yaqinlashsa ular qochadi.']
+  ],
+  legend: [['o\'rtacha', '#ecf0f7'], ['ichki band ±1', '#409cff'], ['±2 / ±3 band', '#7a859a'], ['soxta SL / TP', '#f44c5c', 1], ['himoya SL', '#ffb020']],
+  rules: [
+    ['1. Faqat yopilgan sham', 'Signal sham yopilgandan keyin tekshiriladi: oldingi yopilish band tashqarisida, oxirgisi ichkarida bo\'lishi kerak.'],
+    ['2. Qaytish ehtimoli filtri', 'Bandlar yonidagi foizlar: o\'tmishda narx shu band orqasiga chiqqanda 20 sham ichida o\'rtachaga necha marta qaytgani. <b>InpMinRate</b> 0 dan katta bo\'lsa, past ehtimolli signallar o\'tkazib yuboriladi.'],
+    ['3. Eng yaxshisini qoldirish', 'Teskari signalda qarama-qarshi bitimlardan eng foydalisi, agar foydada bo\'lsa, spred + $0.02 foydaga SL bilan qoldiriladi. Foydada bo\'lmasa hammasi yopiladi.'],
+    ['4. Lot va eski bitimlar', 'Lot balans o\'sishiga qarab kattalashadi. Har signalda kichik lotli eski bitimlar joriy lot bilan qayta ochiladi. Himoya SL li bitimlarga tegilmaydi. Bu namunada lot 0.01 da qoldirilgan.']
+  ],
+  settings: [
+    ['InpLength', '50', 'O\'rtacha va standart og\'ish davri'],
+    ['InpMult1 / 2 / 3', '1.0 / 2.0 / 3.0', 'Ichki, o\'rta va tashqi band ko\'paytiruvchilari'],
+    ['InpHorizon', '20', 'Qaytish statistikasi uchun shamlar soni'],
+    ['InpMinRate', '0', 'Minimal qaytish foizi (0 = filtr o\'chiq)'],
+    ['InpKeepBest', 'true', 'Teskari signalda eng yaxshisini himoya SL bilan qoldirish'],
+    ['InpBEProfitMoney', '0.02', 'Himoya SL dagi qo\'shimcha foyda, $'],
+    ['InpPropDist / InpPropTrigger', '10000 / 3000', 'Soxta SL/TP masofasi va qochish masofasi, punkt']
+  ],
+  notes: '<b>Diqqat:</b> grafikdagi narxlar tasodifiy yaratilgan namuna, bozor ma\'lumoti emas. Ko\'rinishi uchun soxta SL/TP masofasi kichraytirilgan (6.00 / qochish 2.00), bir tomonga ko\'pi bilan 4 ta bitim. Statistika foizlari ham shu namunadagi narxdan hisoblanadi.',
+
+  L: 50, K: [1, 2, 3], HZ: 20,
+  init: function (S) { this.ev = []; this.rate = { up: [null, null, null], dn: [null, null, null] }; },
+  calc: function (bars, i) {
+    var L = this.L;
+    if (i < L - 1) return null;
+    var s = 0, k;
+    for (k = i - L + 1; k <= i; k++) s += bars[k].c;
+    var m = s / L, v = 0;
+    for (k = i - L + 1; k <= i; k++) v += (bars[k].c - m) * (bars[k].c - m);
+    return { m: m, u: Math.sqrt(v / L) };
+  },
+  onTick: function (S) { S.cur.rb = this.calc(S.bars, S.bars.length - 1); },
+  stats: function (S) {
+    var b = S.bars, n = b.length, last = b[n - 1], prev = b[n - 2], self = this;
+    // touches of each band (close crosses beyond it)
+    this.K.forEach(function (k, j) {
+      var up = last.rb.m + k * last.rb.u, upP = prev.rb.m + k * prev.rb.u;
+      var dn = last.rb.m - k * last.rb.u, dnP = prev.rb.m - k * prev.rb.u;
+      if (last.c > up && prev.c <= upP) self.ev.push({ side: 'up', j: j, n: last.n, done: 0 });
+      if (last.c < dn && prev.c >= dnP) self.ev.push({ side: 'dn', j: j, n: last.n, done: 0 });
+    });
+    this.ev.forEach(function (e) {
+      if (e.done || e.n === last.n) return;
+      if (last.l <= last.rb.m && last.h >= last.rb.m) e.done = 1;
+      else if (last.n - e.n >= self.HZ) e.done = -1;
+    });
+    if (this.ev.length > 600) this.ev = this.ev.slice(-600);
+    ['up', 'dn'].forEach(function (sd) {
+      [0, 1, 2].forEach(function (j) {
+        var ok = 0, all = 0;
+        self.ev.forEach(function (e) { if (e.side === sd && e.j === j && e.done) { all++; if (e.done > 0) ok++; } });
+        self.rate[sd][j] = all >= 3 ? Math.round(100 * ok / all) : null;
+      });
+    });
+  },
+  onBarClose: function (S) {
+    var b = S.bars, n = b.length, last = b[n - 1], prev = b[n - 2];
+    last.rb = this.calc(b, n - 1);
+    if (!last.rb || !prev || !prev.rb) return;
+    this.stats(S);
+    if (S.warm) return;
+    var up1 = last.rb.m + last.rb.u, dn1 = last.rb.m - last.rb.u;
+    var up1p = prev.rb.m + prev.rb.u, dn1p = prev.rb.m - prev.rb.u;
+    var bear = last.c <= up1 && prev.c > up1p, bull = last.c >= dn1 && prev.c < dn1p;
+    if (!bull && !bear) return;
+    var buy = bull, side = buy ? 'buy' : 'sell';
+    E.signal(side, last, (buy ? 'BUY' : 'SELL') + ' signali: sham ' + (buy ? 'pastki' : 'yuqori') + ' ichki band ichiga qaytib yopildi');
+    E.step(1);
+    var opp = E.own(buy ? 'sell' : 'buy');
+    if (opp.length) {
+      var best = opp[0];
+      opp.forEach(function (t) { if (E.profit(t) > E.profit(best)) best = t; });
+      var keep = null;
+      if (E.profit(best) > 0 && (best.slReal || E.tryBE(best))) keep = best;
+      opp.forEach(function (t) { if (t !== keep) E.close(t, 'teskari signal'); });
+      E.step(2);
+      if (keep) E.step(3);
+      else E.log('Eng yaxshisi foydada emas yoki SL ga joy yo\'q - hammasi yopildi', 'info');
+    }
+    E.open(side);
+    E.step(4);
+  },
+  extent: function (S, bars) {
+    var v = [];
+    bars.forEach(function (b) { if (b.rb) v.push(b.rb.m + 2 * b.rb.u, b.rb.m - 2 * b.rb.u); });
+    return v;
+  },
+  drawBack: function (S, V) {
+    var self = this, lines = { m: [] };
+    [1, 2, 3, -1, -2, -3].forEach(function (k) { lines[k] = []; });
+    V.bars.forEach(function (b) {
+      if (!b.rb) return;
+      var x = V.x(b.n);
+      lines.m.push([x, V.y(b.rb.m)]);
+      [1, 2, 3, -1, -2, -3].forEach(function (k) { lines[k].push([x, V.y(b.rb.m + k * b.rb.u)]); });
+    });
+    E.fillBetween(lines[3], lines[2], 'rgba(244,76,92,0.06)');
+    E.fillBetween(lines[-2], lines[-3], 'rgba(34,197,125,0.06)');
+    E.fillBetween(lines[1], lines[-1], 'rgba(64,156,255,0.05)');
+    E.poly(V, lines[3], 'rgba(122,133,154,0.55)', 1, [3, 4]); E.poly(V, lines[-3], 'rgba(122,133,154,0.55)', 1, [3, 4]);
+    E.poly(V, lines[2], 'rgba(122,133,154,0.8)', 1); E.poly(V, lines[-2], 'rgba(122,133,154,0.8)', 1);
+    E.poly(V, lines[1], '#409cff', 1.6); E.poly(V, lines[-1], '#409cff', 1.6);
+    E.poly(V, lines.m, 'rgba(236,240,247,0.7)', 1.2, [6, 4]);
+    // probability labels at the left edge of the visible bands
+    var ctx = E.ctx(), lb = null;
+    for (var i = 0; i < V.bars.length; i++) if (V.bars[i].rb) { lb = V.bars[i]; break; }
+    if (!lb) return;
+    ctx.font = '700 10px Arial'; ctx.textBaseline = 'middle';
+    [0, 1, 2].forEach(function (j) {
+      var k = j + 1, ru = self.rate.up[j], rd = self.rate.dn[j], x = V.x(lb.n) + 4;
+      ctx.fillStyle = j === 0 ? '#409cff' : '#7a859a';
+      ctx.fillText('+' + k + 'σ  ' + (ru == null ? '--' : ru + '%'), x, V.y(lb.rb.m + k * lb.rb.u) - 7);
+      ctx.fillText('−' + k + 'σ  ' + (rd == null ? '--' : rd + '%'), x, V.y(lb.rb.m - k * lb.rb.u) + 8);
+    });
+  }
+};
+
+</script>
+<script>
+(function () {
+'use strict';
+var R = window.ROBOT;
+var C = { bg: '#0c0f15', card: '#151a24', card2: '#10141c', line: '#2a3242', text: '#ecf0f7', dim: '#7a859a',
+          acc: '#409cff', amber: '#ffb020', green: '#22c57d', red: '#f44c5c', grid: '#1a202d' };
+window.COL = C;
+
+//---------------------------------------------------------------- random
+function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+var rnd = mulberry(1);
+function gauss() { var u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+//---------------------------------------------------------------- constants
+var TPB = R.ticksPerBar || 10;          // ticks per candle
+var SPREAD = 0.15, BE_EXTRA = 0.02, MIN_STOP = 0.05;
+var PROP_DIST = R.propDist || 6, PROP_TRIG = R.propTrig || 2;
+var MULT = 100;                          // $ per 1.00 price move per 1 lot (gold)
+
+var S = {};
+window.S = S;
+var E = {};
+window.E = E;
+
+E.reset = function (seed) {
+  rnd = mulberry(seed);
+  S.seed = seed; S.bars = []; S.cur = null; S.tick = 0; S.serial = 0;
+  S.price = 3640 + Math.round(rnd() * 40); S.drift = 0; S.anchor = S.price;
+  S.trades = []; S.pend = []; S.marks = []; S.flashes = []; S.logs = [];
+  S.pl = 0; S.beN = 0; S.fled = 0; S.signals = 0; S.wins = 0; S.closedN = 0; S.step = -1; S.stepQ = []; S.stepAt = 0; S.id = 1; S.flee = 0;
+  S.vmin = null; S.vmax = null; S.smin = null; S.smax = null;
+  S.warm = true;
+  if (R.init) R.init(S);
+  var wb = R.warmBars || 90;
+  while (S.bars.length < wb) E.tick();
+  S.warm = false;
+};
+
+E.bid = function () { return S.price; };
+E.ask = function () { return Math.round((S.price + SPREAD) * 1000) / 1000; };
+E.fmt = function (p) { return p.toFixed(2); };
+E.money = function (v) { return (v >= 0 ? '+' : '-') + '$' + Math.abs(v).toFixed(2); };
+
+//---------------------------------------------------------------- price
+function nextPrice() {
+  if (rnd() < 1 / (TPB * (R.regimeBars || 30))) S.drift = (rnd() - 0.5) * 0.10 * (R.trend || 1);
+  S.anchor += S.drift;
+  var p = S.price + S.drift + (S.anchor - S.price) * 0.015 + gauss() * (R.vol || 0.22);
+  if (rnd() < (R.spikeP || 0.006)) p += (rnd() < 0.5 ? -1 : 1) * (0.8 + rnd() * 1.8);
+  S.price = Math.round(p * 1000) / 1000;
+}
+
+E.tick = function () {
+  nextPrice();
+  var bid = S.price;
+  if (S.tick % TPB === 0) {
+    if (S.cur) { S.cur.closed = true; if (R.onBarClose) R.onBarClose(S); }
+    S.cur = { o: bid, h: bid, l: bid, c: bid, n: S.serial++, closed: false };
+    S.bars.push(S.cur);
+    if (S.bars.length > 420) S.bars.shift();
+  }
+  var b = S.cur;
+  b.h = Math.max(b.h, bid); b.l = Math.min(b.l, bid); b.c = bid;
+  if (R.onTick) R.onTick(S);
+  manage();
+  S.tick++;
+};
+
+//---------------------------------------------------------------- trades
+E.own = function (side) { return S.trades.filter(function (t) { return !side || t.side === side; }); };
+E.profit = function (t) {
+  var d = t.side === 'buy' ? E.bid() - t.open : t.open - E.ask();
+  return d * MULT * t.lot;
+};
+E.log = function (msg, kind) {
+  if (S.warm) return;
+  S.logs.unshift({ msg: msg, kind: kind || 'info', bar: S.cur ? S.cur.n : 0 });
+  if (S.logs.length > 40) S.logs.pop();
+  if (E.onLog) E.onLog();
+};
+E.step = function (i) {
+  if (S.warm) return;
+  var q = S.stepQ, lastQ = q.length ? q[q.length - 1] : S.step;
+  if (lastQ !== i) q.push(i);
+};
+function stepPump() {
+  if (S.stepQ.length && Date.now() - (S.stepAt || 0) > 1300) {
+    S.step = S.stepQ.shift(); S.stepAt = Date.now(); if (E.onStep) E.onStep();
+  }
+}
+E.signal = function (side, bar, text) {
+  if (S.warm) return;
+  S.signals++;
+  S.marks.push({ type: 'sig', side: side, n: bar.n, p: side === 'buy' ? bar.l : bar.h });
+  E.log(text || (side.toUpperCase() + ' signali'), 'sig');
+};
+E.open = function (side, o) {
+  if (S.warm) return null;
+  o = o || {};
+  if (R.maxSide && E.own(side).length >= R.maxSide) {
+    E.log(side.toUpperCase() + ' ochilmadi: tomon limiti (namunada ' + R.maxSide + ' ta)', 'info');
+    return null;
+  }
+  var buy = side === 'buy';
+  var price = o.price != null ? o.price : (buy ? E.ask() : E.bid());
+  var t = { id: S.id++, side: side, open: price, lot: o.lot || 0.01, n: S.cur.n,
+            sl: o.sl || 0, tp: o.tp || 0, slFake: false, tpFake: false, bePending: false, label: o.label || '' };
+  if (R.prop && !o.noProp) {
+    if (!t.sl) { t.sl = buy ? price - PROP_DIST : price + PROP_DIST; t.slFake = true; }
+    if (!t.tp) { t.tp = buy ? price + PROP_DIST : price - PROP_DIST; t.tpFake = true; }
+  }
+  S.trades.push(t);
+  S.marks.push({ type: 'open', side: side, n: S.cur.n, p: price });
+  E.log((o.label ? o.label + ': ' : '') + side.toUpperCase() + ' 0.01 ochildi @ ' + E.fmt(price) +
+        (t.slFake ? '  (soxta SL/TP bilan)' : ''), 'trade');
+  return t;
+};
+E.close = function (t, reason) {
+  var i = S.trades.indexOf(t);
+  if (i < 0) return;
+  var pr = E.profit(t);
+  S.trades.splice(i, 1);
+  S.pl += pr; S.closedN++; if (pr > 0) S.wins++;
+  S.marks.push({ type: 'close', side: t.side, n: S.cur.n, p: t.side === 'buy' ? E.bid() : E.ask(), win: pr >= 0 });
+  E.log(t.side.toUpperCase() + ' #' + t.id + ' yopildi ' + E.money(pr) + (reason ? '  · ' + reason : ''), pr >= 0 ? 'win' : 'loss');
+};
+E.beLevel = function (t) { return t.side === 'buy' ? t.open + SPREAD + BE_EXTRA : t.open - SPREAD - BE_EXTRA; };
+E.tryBE = function (t) {
+  var be = E.beLevel(t);
+  var ok = t.side === 'buy' ? E.bid() - be > MIN_STOP : be - E.ask() > MIN_STOP;
+  if (!ok) return false;
+  t.sl = Math.round(be * 1000) / 1000; t.slFake = false; t.slReal = true; t.bePending = false; S.beN++;
+  E.log('#' + t.id + ' ga himoya SL qo\'yildi @ ' + E.fmt(t.sl) + '  (spred + $0.02 foyda)', 'prot');
+  return true;
+};
+E.requestBE = function (t) {
+  t.bePending = true;
+  if (!E.tryBE(t)) E.log('#' + t.id + ': himoya SL kutmoqda - narx foydaga o\'tishi kerak', 'info');
+};
+E.pending = function (side, entry, sl, tp, label) {
+  S.pend.push({ side: side, entry: entry, sl: sl, tp: tp, label: label || (side === 'buy' ? 'BUY LIMIT' : 'SELL LIMIT') });
+};
+E.clearPending = function () { var n = S.pend.length; S.pend = []; return n; };
+
+function flash(t, which, from, to) {
+  S.flashes.push({ from: from, to: to, which: which, side: t.side, age: 0 });
+  S.flee++; S.fled++;
+  S.fledTxt = '#' + t.id + ' soxta ' + which + ': ' + E.fmt(from) + ' → ' + E.fmt(to);
+}
+
+function manage() {
+  var bid = E.bid(), ask = E.ask();
+  // pending limit orders
+  for (var i = S.pend.length - 1; i >= 0; i--) {
+    var p = S.pend[i];
+    if ((p.side === 'buy' && ask <= p.entry) || (p.side === 'sell' && bid >= p.entry)) {
+      S.pend.splice(i, 1);
+      var t = E.open(p.side, { price: p.entry, sl: p.sl, tp: p.tp, noProp: true, label: p.label + ' to\'ldi' });
+      if (t && R.onFill) R.onFill(S, t);
+    }
+  }
+  var list = S.trades.slice();
+  for (var k = 0; k < list.length; k++) {
+    var t = list[k], buy = t.side === 'buy';
+    // fake stops flee
+    if (t.slFake && (buy ? bid - t.sl : t.sl - ask) < PROP_TRIG) { var o = t.sl; t.sl = buy ? bid - PROP_DIST : ask + PROP_DIST; flash(t, 'SL', o, t.sl); }
+    if (t.tpFake && (buy ? t.tp - bid : ask - t.tp) < PROP_TRIG) { var o2 = t.tp; t.tp = buy ? bid + PROP_DIST : ask - PROP_DIST; flash(t, 'TP', o2, t.tp); }
+    // protective stop waiting for room
+    if (t.bePending) E.tryBE(t);
+    // real hits
+    if (t.sl && (buy ? bid <= t.sl : ask >= t.sl)) { E.close(t, t.slReal ? 'himoya SL urildi (foyda saqlandi)' : 'SL'); continue; }
+    if (t.tp && (buy ? bid >= t.tp : ask <= t.tp)) E.close(t, 'TP');
+  }
+  if (S.fled && !S.warm) {
+    E.log(S.fled > 1 ? S.fled + ' ta soxta SL/TP qochdi (narx yaqinlashdi)' : S.fledTxt + ' qochdi', 'flee');
+    if (R.fleeStep != null) E.step(R.fleeStep);
+  }
+  S.fled = 0;
+}
+
+//================================================================ drawing
+var cv, ctx, W, H, DPR;
+function resize() {
+  var r = cv.getBoundingClientRect();
+  DPR = window.devicePixelRatio || 1;
+  W = r.width; H = r.height;
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+
+function lerp(a, b, t) { return a == null ? b : a + (b - a) * t; }
+
+E.view = function () {
+  var axis = 66, left = 8, top = 10;
+  var mainH = R.sub ? Math.round(H * 0.66) : H - 20;
+  var N = R.viewBars || 80;
+  var bars = S.bars.slice(-N);
+  var first = bars[0].n;
+  var cw = (W - axis - left) / N;
+  var lo = Infinity, hi = -Infinity;
+  bars.forEach(function (b) { lo = Math.min(lo, b.l); hi = Math.max(hi, b.h); });
+  var ext = R.extent ? R.extent(S, bars) : [];
+  S.trades.forEach(function (t) { ext.push(t.open, t.sl, t.tp); });
+  S.pend.forEach(function (p) { ext.push(p.entry, p.sl, p.tp); });
+  ext.forEach(function (v) { if (v) { lo = Math.min(lo, v); hi = Math.max(hi, v); } });
+  var pad = (hi - lo) * 0.08 + 0.3;
+  S.vmin = lerp(S.vmin, lo - pad, 0.12); S.vmax = lerp(S.vmax, hi + pad, 0.12);
+  var V = { left: left, top: top, w: W - axis - left, h: mainH - top, axis: axis, cw: cw, first: first, bars: bars, N: N,
+            min: S.vmin, max: S.vmax };
+  V.y = function (p) { return V.top + (V.max - p) / (V.max - V.min) * V.h; };
+  V.x = function (n) { return V.left + (n - V.first + 0.5) * V.cw; };
+  return V;
+};
+
+function line(x1, y1, x2, y2, col, w, dash) {
+  ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = w || 1; if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore();
+}
+E.line = line;
+E.ctx = function () { return ctx; };
+E.poly = function (V, pts, col, w, dash) {
+  if (pts.length < 2) return;
+  ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = w || 1.4; if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); pts.forEach(function (p, i) { if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); });
+  ctx.stroke(); ctx.restore();
+};
+E.fillBetween = function (a, b, col) {
+  if (a.length < 2) return;
+  ctx.save(); ctx.fillStyle = col; ctx.beginPath();
+  a.forEach(function (p, i) { if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); });
+  for (var i = b.length - 1; i >= 0; i--) ctx.lineTo(b[i][0], b[i][1]);
+  ctx.closePath(); ctx.fill(); ctx.restore();
+};
+E.alpha = function (hex, a) {
+  var n = parseInt(hex.slice(1), 16);
+  return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')';
+};
+
+var tags = [];
+E.tag = function (p, text, col, solid) { tags.push({ p: p, text: text, col: col, solid: solid }); };
+
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+E.rr = rr;
+
+function drawTags(V) {
+  ctx.font = '600 10.5px Arial';
+  var items = tags.map(function (t) { return { y: V.y(t.p), t: t }; })
+    .filter(function (o) { return o.y > V.top - 4 && o.y < V.top + V.h + 4; })
+    .sort(function (a, b) { return a.y - b.y; });
+  for (var i = 1; i < items.length; i++) if (items[i].y - items[i - 1].y < 16) items[i].y = items[i - 1].y + 16;
+  items.forEach(function (o) {
+    var t = o.t, w = ctx.measureText(t.text).width + 12, x = V.left + V.w - w - 4;
+    ctx.fillStyle = t.solid ? t.col : E.alpha(t.col, 0.16); rr(x, o.y - 8, w, 16, 4); ctx.fill();
+    ctx.strokeStyle = t.col; ctx.lineWidth = 1; rr(x, o.y - 8, w, 16, 4); ctx.stroke();
+    ctx.fillStyle = t.solid ? '#0c0f15' : t.col; ctx.textBaseline = 'middle'; ctx.fillText(t.text, x + 6, o.y + 0.5);
+  });
+}
+
+function drawAxis(V, min, max, top, h, fmt) {
+  ctx.font = '11px Arial'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.dim;
+  var steps = 5;
+  for (var i = 0; i <= steps; i++) {
+    var v = min + (max - min) * i / steps, y = top + h - h * i / steps;
+    line(V.left, y, V.left + V.w, y, C.grid, 1);
+    ctx.fillText(fmt(v), V.left + V.w + 8, y);
+  }
+}
+
+function drawCandles(V) {
+  var bw = Math.max(2, V.cw * 0.62);
+  V.bars.forEach(function (b) {
+    var x = V.x(b.n), up = b.c >= b.o, col = up ? C.green : C.red;
+    line(x, V.y(b.h), x, V.y(b.l), col, 1);
+    var y1 = V.y(Math.max(b.o, b.c)), y2 = V.y(Math.min(b.o, b.c));
+    ctx.fillStyle = col; ctx.fillRect(x - bw / 2, y1, bw, Math.max(1, y2 - y1));
+    if (!b.closed) { ctx.strokeStyle = E.alpha(C.text, 0.55); ctx.lineWidth = 1; ctx.strokeRect(x - bw / 2 - 2, y1 - 2, bw + 4, Math.max(1, y2 - y1) + 4); }
+  });
+}
+
+function tri(x, y, s, up, col) {
+  ctx.fillStyle = col; ctx.beginPath();
+  if (up) { ctx.moveTo(x, y); ctx.lineTo(x - s, y + s * 1.4); ctx.lineTo(x + s, y + s * 1.4); }
+  else { ctx.moveTo(x, y); ctx.lineTo(x - s, y - s * 1.4); ctx.lineTo(x + s, y - s * 1.4); }
+  ctx.closePath(); ctx.fill();
+}
+
+function drawMarks(V) {
+  S.marks = S.marks.filter(function (m) { return m.n >= V.first - 2; });
+  S.marks.forEach(function (m) {
+    var x = V.x(m.n), y = V.y(m.p);
+    if (m.type === 'sig') {
+      var buy = m.side === 'buy';
+      tri(x, buy ? y + 8 : y - 8, 6, buy, buy ? C.green : C.red);
+      ctx.font = '700 10px Arial'; ctx.textAlign = 'center'; ctx.fillStyle = buy ? C.green : C.red;
+      ctx.fillText(buy ? 'BUY' : 'SELL', x, buy ? y + 28 : y - 24); ctx.textAlign = 'left';
+    } else if (m.type === 'open') {
+      ctx.fillStyle = C.bg; ctx.strokeStyle = m.side === 'buy' ? C.green : C.red; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill(); ctx.stroke();
+    } else if (m.type === 'close') {
+      var c = m.win ? C.amber : C.dim;
+      line(x - 4, y - 4, x + 4, y + 4, c, 2); line(x - 4, y + 4, x + 4, y - 4, c, 2);
+    }
+  });
+}
+
+function drawTrades(V) {
+  var xr = V.left + V.w;
+  S.pend.forEach(function (p) {
+    var col = p.side === 'buy' ? C.green : C.red;
+    line(V.left, V.y(p.entry), xr, V.y(p.entry), col, 1.4, [6, 4]);
+    E.tag(p.entry, p.label + ' ' + E.fmt(p.entry), col);
+    line(V.left + V.w * 0.55, V.y(p.sl), xr, V.y(p.sl), C.red, 1, [2, 3]); E.tag(p.sl, 'SL ' + E.fmt(p.sl), C.red);
+    line(V.left + V.w * 0.55, V.y(p.tp), xr, V.y(p.tp), C.green, 1, [2, 3]); E.tag(p.tp, 'TP ' + E.fmt(p.tp), C.green);
+  });
+  S.trades.forEach(function (t) {
+    var x0 = Math.max(V.left, V.x(t.n)), col = t.side === 'buy' ? C.green : C.red;
+    line(x0, V.y(t.open), xr, V.y(t.open), E.alpha(col, 0.7), 1, [2, 2]);
+    E.tag(t.open, t.side.toUpperCase() + ' #' + t.id + '  ' + E.money(E.profit(t)), col);
+    if (t.sl) {
+      if (t.slReal) { line(x0, V.y(t.sl), xr, V.y(t.sl), C.amber, 2); E.tag(t.sl, 'HIMOYA SL #' + t.id, C.amber, true); }
+      else { line(x0, V.y(t.sl), xr, V.y(t.sl), C.red, 1.2, t.slFake ? [7, 5] : null); E.tag(t.sl, (t.slFake ? 'soxta SL #' : 'SL #') + t.id, C.red); }
+    }
+    if (t.tp) { line(x0, V.y(t.tp), xr, V.y(t.tp), C.green, 1.2, t.tpFake ? [7, 5] : null); E.tag(t.tp, (t.tpFake ? 'soxta TP #' : 'TP #') + t.id, C.green); }
+  });
+  // flee ghosts
+  S.flashes = S.flashes.filter(function (f) { return f.age < 50; });
+  S.flashes.forEach(function (f) {
+    f.age++;
+    var a = 1 - f.age / 50, yf = V.y(f.from), yt = V.y(f.to), x = V.left + V.w - 150;
+    line(V.left, yf, xr, yf, E.alpha(f.which === 'SL' ? C.red : C.green, 0.5 * a), 1, [3, 3]);
+    line(x, yf, x, yt, E.alpha(C.amber, a), 2);
+    tri(x, yt, 5, yt < yf, E.alpha(C.amber, a));
+    ctx.font = '700 11px Arial'; ctx.fillStyle = E.alpha(C.amber, a);
+    ctx.fillText('qochdi!', x + 8, (yf + yt) / 2);
+  });
+}
+
+function drawPriceLine(V) {
+  var y = V.y(E.bid());
+  line(V.left, y, V.left + V.w, y, E.alpha(C.acc, 0.6), 1);
+  ctx.fillStyle = C.acc; rr(V.left + V.w + 2, y - 9, V.axis - 4, 18, 4); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = '700 11px Arial'; ctx.textBaseline = 'middle'; ctx.fillText(E.fmt(E.bid()), V.left + V.w + 7, y + 0.5);
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  if (!S.bars.length) return;
+  tags = [];
+  var V = E.view();
+  drawAxis(V, V.min, V.max, V.top, V.h, function (v) { return v.toFixed(2); });
+  ctx.save(); ctx.beginPath(); ctx.rect(V.left, V.top - 6, V.w, V.h + 12); ctx.clip();
+  if (R.drawBack) R.drawBack(S, V);
+  drawCandles(V);
+  drawTrades(V);
+  drawMarks(V);
+  if (R.drawFront) R.drawFront(S, V);
+  ctx.restore();
+  drawPriceLine(V);
+  drawTags(V);
+  if (R.sub) {
+    var top = V.top + V.h + 26, h = H - top - 8;
+    var V2 = { left: V.left, w: V.w, top: top, h: h, x: V.x, first: V.first, bars: V.bars, cw: V.cw, axis: V.axis };
+    ctx.fillStyle = C.dim; ctx.font = '700 10px Arial'; ctx.fillText(R.subTitle || '', V.left + 2, top - 10);
+    R.drawSub(S, V2, drawAxis);
+  }
+}
+
+//================================================================ UI
+var speed = 1, playing = true, acc = 0, last = 0;
+function loop(ts) {
+  var dt = Math.min(100, ts - (last || ts)); last = ts;
+  if (playing) { acc += dt / 1000 * (R.tps || 14) * speed; while (acc >= 1) { E.tick(); acc -= 1; } }
+  stepPump(); draw(); updateStats();
+  requestAnimationFrame(loop);
+}
+
+function el(id) { return document.getElementById(id); }
+function updateStats() {
+  el('st-open').textContent = S.trades.length + (S.pend.length ? ' + ' + S.pend.length + ' order' : '');
+  el('st-be').textContent = R.prop ? S.beN : '—';
+  el('st-sig').textContent = S.signals;
+  el('st-flee').textContent = S.flee;
+}
+var KIND = { sig: ['SIGNAL', C.acc], trade: ['SAVDO', C.text], prot: ['HIMOYA', C.amber], flee: ['QOCHDI', C.amber],
+             win: ['YOPILDI', C.green], loss: ['YOPILDI', C.red], info: ['INFO', C.dim] };
+E.onLog = function () {
+  var ul = el('log'); if (!ul) return;
+  ul.innerHTML = S.logs.slice(0, 9).map(function (l) {
+    var k = KIND[l.kind] || KIND.info;
+    return '<li><span class="k" style="color:' + k[1] + ';border-color:' + k[1] + '">' + k[0] + '</span><span class="m">' + l.msg + '</span></li>';
+  }).join('');
+};
+E.onStep = function () {
+  var lis = document.querySelectorAll('#steps li');
+  lis.forEach(function (li, i) { li.classList.toggle('on', i === S.step); });
+  var on = lis[S.step];
+  if (on) { on.classList.remove('pulse'); void on.offsetWidth; on.classList.add('pulse'); }
+};
+
+function mount() {
+  document.title = R.name + ' - qanday ishlaydi';
+  el('r-name').textContent = R.name;
+  el('r-tag').innerHTML = R.tagline;
+  el('r-summary').innerHTML = R.summary;
+  el('steps').innerHTML = R.steps.map(function (s, i) { return '<li><b>' + (i + 1) + '</b><div><h4>' + s[0] + '</h4><p>' + s[1] + '</p></div></li>'; }).join('');
+  el('legend').innerHTML = R.legend.map(function (l) { return '<span><i style="background:' + l[1] + (l[2] ? ';height:2px;border-top:2px dashed ' + l[1] + ';background:none' : '') + '"></i>' + l[0] + '</span>'; }).join('');
+  el('rules').innerHTML = R.rules.map(function (r) { return '<div class="rule"><h3>' + r[0] + '</h3><p>' + r[1] + '</p></div>'; }).join('');
+  el('settings').innerHTML = '<tr><th>Sozlama</th><th>Sukut</th><th>Ma\'nosi</th></tr>' +
+    R.settings.map(function (s) { return '<tr><td><code>' + s[0] + '</code></td><td>' + s[1] + '</td><td>' + s[2] + '</td></tr>'; }).join('');
+  el('notes').innerHTML = R.notes;
+  cv = el('chart'); ctx = cv.getContext('2d');
+  resize(); window.addEventListener('resize', resize);
+  el('b-play').onclick = function () { playing = !playing; this.textContent = playing ? '❚❚ Pauza' : '▶ Davom'; };
+  document.querySelectorAll('[data-speed]').forEach(function (b) {
+    b.onclick = function () { speed = +b.dataset.speed; document.querySelectorAll('[data-speed]').forEach(function (x) { x.classList.toggle('on', x === b); }); };
+  });
+  el('b-new').onclick = function () { E.reset((Math.random() * 1e9) | 0); E.onLog(); E.onStep(); };
+  E.reset(R.seed || 7);
+  var m = /run=(\d+)/.exec(location.hash);
+  if (m) { for (var i = +m[1]; i > 0; i--) E.tick(); S.stepAt = 0; stepPump(); E.onStep(); updateStats(); draw(); }
+  E.onLog();
+  requestAnimationFrame(loop);
+}
+if (typeof document !== 'undefined' && document.getElementById) document.addEventListener('DOMContentLoaded', mount);
+})();
+
+</script>
+</body>
+</html>
