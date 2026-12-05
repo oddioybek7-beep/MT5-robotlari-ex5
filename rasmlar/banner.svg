@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0f17"/><stop offset=".6" stop-color="#0d1730"/><stop offset="1" stop-color="#0a2350"/></linearGradient>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1b2a44" stroke-width="1"/></pattern>
+  <radialGradient id="glow" cx=".8" cy=".3" r=".6"><stop offset="0" stop-color="#409cff" stop-opacity=".18"/><stop offset="1" stop-color="#409cff" stop-opacity="0"/></radialGradient>
+  <clipPath id="card"><rect width="1200" height="360" rx="18"/></clipPath>
+  
+</defs>
+<style>
+
+  .ap{opacity:0;animation:ap 12s ease-out infinite}
+  @keyframes ap{0%{opacity:0;transform:translateY(8px)}5%{opacity:1;transform:none}90%{opacity:1}97%,100%{opacity:0}}
+  .pl{stroke-dasharray:2600;stroke-dashoffset:2600;animation:pl 12s linear infinite} @keyframes pl{0%{stroke-dashoffset:2600}66.7%{stroke-dashoffset:0}92%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
+  .sg0{opacity:0;animation:sg0 12s infinite} @keyframes sg0{0%,24.72%{opacity:0}26.80%,90.00%{opacity:1}92.08%,100%{opacity:0}}
+  .sg1{opacity:0;animation:sg1 12s infinite} @keyframes sg1{0%,47.94%{opacity:0}50.02%,90.00%{opacity:1}92.08%,100%{opacity:0}}
+  .live{animation:lv 1.2s ease-in-out infinite alternate}
+  @keyframes lv{to{opacity:.3}}
+  .ring{transform-box:fill-box;transform-origin:center;animation:ring 1.8s ease-out infinite}
+  @keyframes ring{0%{transform:scale(.5);opacity:.9}100%{transform:scale(2.8);opacity:0}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}.cd,.ap,.lb,.dr{opacity:1!important;stroke-dashoffset:0!important}}
+</style>
+<g clip-path="url(#card)">
+  <rect width="1200" height="360" fill="url(#bg)"/>
+  <rect width="1200" height="360" fill="url(#grid)" opacity=".5"/>
+  <rect width="1200" height="360" fill="url(#glow)"/>
+  <g>
+    <rect x="44" y="36" width="92" height="26" rx="13" fill="#0f2a1f" stroke="#1f6f4a"/>
+    <circle cx="60" cy="49" r="4" fill="#2ecc71" class="live"/>
+    <text x="72" y="54" font-family="Consolas,'SF Mono',Menlo,monospace" font-size="12" letter-spacing="3" fill="#2ecc71">LIVE</text>
+    <text x="152" y="54" font-family="Consolas,'SF Mono',Menlo,monospace" font-size="12" letter-spacing="3" fill="#409cff">MQL5 · XAUUSD · 4 ROBOT</text>
+    <text x="44" y="112" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="42" font-weight="800" fill="#e6edf3">MT5 savdo robotlari</text>
+    <text x="44" y="144" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#a9c7f5">Expert Advisor · .ex5 · prop hisob talablariga mos</text>
+  </g>
+  <g class="ap" style="animation-delay:0.25s">
+    <rect x="44" y="172" width="248" height="62" rx="12" fill="#0a0e15" stroke="#24324d"/>
+    <rect x="44" y="184" width="3" height="38" rx="1.5" fill="#409cff"/>
+    <rect x="58" y="185" width="36" height="36" rx="10" fill="#409cff" fill-opacity=".16" stroke="#409cff" stroke-opacity=".5"/>
+    <text x="76" y="208" text-anchor="middle" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="800" fill="#409cff">%b</text>
+    <text x="104" y="201" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#e6edf3">BB %B Robot</text>
+    <text x="104" y="219" font-family="Consolas,'SF Mono',Menlo,monospace" font-size="10.5" fill="#7d8590">Bollinger %b 0 / 1</text>
+  </g>
+  <g class="ap" style="animation-delay:0.55s">
+    <rect x="306" y="172" width="248" height="62" rx="12" fill="#0a0e15" stroke="#24324d"/>
+    <rect x="306" y="184" width="3" height="38" rx="1.5" fill="#a855f7"/>
+    <rect x="320" y="185" width="36" height="36" rx="10" fill="#a855f7" fill-opacity=".16" stroke="#a855f7" stroke-opacity=".5"/>
+    <text x="338" y="208" text-anchor="middle" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="800" fill="#a855f7">σ</text>
+    <text x="366" y="201" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#e6edf3">RPB Robot</text>
+    <text x="366" y="219" font-family="Consolas,'SF Mono',Menlo,monospace" font-size="10.5" fill="#7d8590">SD bandga qaytish</text>
+  </g>
+  <g class="ap" style="animation-delay:0.85s">
+    <rect x="44" y="246" width="248" height="62" rx="12" fill="#0a0e15" stroke="#24324d"/>
+    <rect x="44" y="258" width="3" height="38" rx="1.5" fill="#f59e0b"/>
+    <rect x="58" y="259" width="36" height="36" rx="10" fill="#f59e0b" fill-opacity=".16" stroke="#f59e0b" stroke-opacity=".5"/>
+    <text x="76" y="282" text-anchor="middle" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="800" fill="#f59e0b">HTF</text>
+    <text x="104" y="275" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#e6edf3">Über Para</text>
+    <text x="104" y="293" font-family="Consolas,'SF Mono',Menlo,monospace" font-size="10.5" fill="#7d8590">katta TF min / max</text>
+  </g>
+  <g class="ap" style="animation-delay:1.15s">
+    <rect x="306" y="246" width="248" height="62" rx="12" fill="#0a0e15" stroke="#24324d"/>
+    <rect x="306" y="258" width="3" height="38" rx="1.5" fill="#2ecc71"/>
+    <rect x="320" y="259" width="36" height="36" rx="10" fill="#2ecc71" fill-opacity=".16" stroke="#2ecc71" stroke-opacity=".5"/>
+    <text x="338" y="282" text-anchor="middle" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="800" fill="#2ecc71">2.6</text>
+    <text x="366" y="275" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#e6edf3">Matematik 2.6</text>
+    <text x="366" y="293" font-family="Consolas,'SF Mono',Menlo,monospace" font-size="10.5" fill="#7d8590">swing ± diapazon/2.6</text>
+  </g>
+  <text x="44" y="338" font-family="Consolas,'SF Mono',Menlo,monospace" font-size="12.5" fill="#7d8590">↗ github.com/oddioybek7-beep/MT5-robotlari-ex5</text>
+  <rect x="600" y="32" width="560" height="296" rx="14" fill="#0a0e15" fill-opacity=".85" stroke="#24324d"/>
+  <text x="622" y="62" font-family="Consolas,'SF Mono',Menlo,monospace" font-size="11.5" letter-spacing="2.5" fill="#409cff">XAUUSD · BOLLINGER %B · SXEMA</text>
+  <polygon points="620.0,141.9 625.8,136.6 631.7,132.8 637.5,129.2 643.4,126.3 649.2,125.1 655.1,125.2 660.9,124.9 666.7,125.3 672.6,124.3 678.4,124.0 684.3,124.5 690.1,125.3 696.0,126.3 701.8,126.2 707.6,125.3 713.5,123.8 719.3,120.6 725.2,116.1 731.0,111.4 736.9,106.1 742.7,101.8 748.5,97.6 754.4,94.4 760.2,92.4 766.1,93.0 771.9,95.5 777.8,100.2 783.6,107.1 789.4,115.5 795.3,124.7 801.1,135.0 807.0,146.3 812.8,157.0 818.7,166.8 824.5,175.7 830.3,182.7 836.2,189.0 842.0,194.3 847.9,198.4 853.7,200.5 859.6,201.0 865.4,200.5 871.2,199.6 877.1,199.0 882.9,199.1 888.8,199.3 894.6,199.8 900.4,200.8 906.3,202.9 912.1,205.5 918.0,208.3 923.8,210.6 929.7,212.2 935.5,212.8 941.3,212.5 947.2,210.5 953.0,206.2 958.9,200.0 964.7,192.2 970.6,182.9 976.4,172.9 982.2,161.9 988.1,150.5 993.9,138.9 999.8,128.8 1005.6,119.7 1011.5,112.0 1017.3,106.5 1023.1,102.8 1029.0,100.6 1034.8,101.0 1040.7,103.2 1046.5,105.6 1052.4,107.6 1058.2,110.9 1064.0,114.4 1069.9,117.1 1075.7,118.9 1081.6,119.7 1087.4,118.4 1093.3,115.4 1099.1,112.2 1104.9,108.8 1110.8,105.5 1116.6,103.6 1122.5,102.3 1128.3,103.6 1134.2,106.8 1140.0,112.6 1140.0,191.5 1134.2,185.7 1128.3,182.4 1122.5,181.2 1116.6,182.5 1110.8,184.3 1104.9,187.7 1099.1,191.1 1093.3,194.2 1087.4,197.2 1081.6,198.5 1075.7,197.8 1069.9,196.0 1064.0,193.2 1058.2,189.8 1052.4,186.5 1046.5,184.5 1040.7,182.0 1034.8,179.9 1029.0,179.5 1023.1,181.6 1017.3,185.4 1011.5,190.8 1005.6,198.6 999.8,207.6 993.9,217.7 988.1,229.4 982.2,240.8 976.4,251.7 970.6,261.7 964.7,271.0 958.9,278.9 953.0,285.0 947.2,289.3 941.3,291.4 935.5,291.6 929.7,291.0 923.8,289.5 918.0,287.2 912.1,284.4 906.3,281.7 900.4,279.7 894.6,278.7 888.8,278.2 882.9,278.0 877.1,277.8 871.2,278.5 865.4,279.4 859.6,279.8 853.7,279.3 847.9,277.2 842.0,273.2 836.2,267.8 830.3,261.6 824.5,254.5 818.7,245.7 812.8,235.9 807.0,225.1 801.1,213.9 795.3,203.6 789.4,194.4 783.6,185.9 777.8,179.1 771.9,174.4 766.1,171.8 760.2,171.2 754.4,173.2 748.5,176.4 742.7,180.7 736.9,184.9 731.0,190.3 725.2,195.0 719.3,199.4 713.5,202.7 707.6,204.2 701.8,205.0 696.0,205.1 690.1,204.1 684.3,203.4 678.4,202.9 672.6,203.2 666.7,204.1 660.9,203.8 655.1,204.0 649.2,204.0 643.4,205.2 637.5,208.1 631.7,211.6 625.8,215.5 620.0,220.8" fill="#409cff" fill-opacity=".07"/>
+  <polyline points="620.0,141.9 625.8,136.6 631.7,132.8 637.5,129.2 643.4,126.3 649.2,125.1 655.1,125.2 660.9,124.9 666.7,125.3 672.6,124.3 678.4,124.0 684.3,124.5 690.1,125.3 696.0,126.3 701.8,126.2 707.6,125.3 713.5,123.8 719.3,120.6 725.2,116.1 731.0,111.4 736.9,106.1 742.7,101.8 748.5,97.6 754.4,94.4 760.2,92.4 766.1,93.0 771.9,95.5 777.8,100.2 783.6,107.1 789.4,115.5 795.3,124.7 801.1,135.0 807.0,146.3 812.8,157.0 818.7,166.8 824.5,175.7 830.3,182.7 836.2,189.0 842.0,194.3 847.9,198.4 853.7,200.5 859.6,201.0 865.4,200.5 871.2,199.6 877.1,199.0 882.9,199.1 888.8,199.3 894.6,199.8 900.4,200.8 906.3,202.9 912.1,205.5 918.0,208.3 923.8,210.6 929.7,212.2 935.5,212.8 941.3,212.5 947.2,210.5 953.0,206.2 958.9,200.0 964.7,192.2 970.6,182.9 976.4,172.9 982.2,161.9 988.1,150.5 993.9,138.9 999.8,128.8 1005.6,119.7 1011.5,112.0 1017.3,106.5 1023.1,102.8 1029.0,100.6 1034.8,101.0 1040.7,103.2 1046.5,105.6 1052.4,107.6 1058.2,110.9 1064.0,114.4 1069.9,117.1 1075.7,118.9 1081.6,119.7 1087.4,118.4 1093.3,115.4 1099.1,112.2 1104.9,108.8 1110.8,105.5 1116.6,103.6 1122.5,102.3 1128.3,103.6 1134.2,106.8 1140.0,112.6" fill="none" stroke="#409cff" stroke-opacity=".6"/><polyline points="620.0,220.8 625.8,215.5 631.7,211.6 637.5,208.1 643.4,205.2 649.2,204.0 655.1,204.0 660.9,203.8 666.7,204.1 672.6,203.2 678.4,202.9 684.3,203.4 690.1,204.1 696.0,205.1 701.8,205.0 707.6,204.2 713.5,202.7 719.3,199.4 725.2,195.0 731.0,190.3 736.9,184.9 742.7,180.7 748.5,176.4 754.4,173.2 760.2,171.2 766.1,171.8 771.9,174.4 777.8,179.1 783.6,185.9 789.4,194.4 795.3,203.6 801.1,213.9 807.0,225.1 812.8,235.9 818.7,245.7 824.5,254.5 830.3,261.6 836.2,267.8 842.0,273.2 847.9,277.2 853.7,279.3 859.6,279.8 865.4,279.4 871.2,278.5 877.1,277.8 882.9,278.0 888.8,278.2 894.6,278.7 900.4,279.7 906.3,281.7 912.1,284.4 918.0,287.2 923.8,289.5 929.7,291.0 935.5,291.6 941.3,291.4 947.2,289.3 953.0,285.0 958.9,278.9 964.7,271.0 970.6,261.7 976.4,251.7 982.2,240.8 988.1,229.4 993.9,217.7 999.8,207.6 1005.6,198.6 1011.5,190.8 1017.3,185.4 1023.1,181.6 1029.0,179.5 1034.8,179.9 1040.7,182.0 1046.5,184.5 1052.4,186.5 1058.2,189.8 1064.0,193.2 1069.9,196.0 1075.7,197.8 1081.6,198.5 1087.4,197.2 1093.3,194.2 1099.1,191.1 1104.9,187.7 1110.8,184.3 1116.6,182.5 1122.5,181.2 1128.3,182.4 1134.2,185.7 1140.0,191.5" fill="none" stroke="#409cff" stroke-opacity=".6"/>
+  <polyline points="620.0,181.4 625.8,176.1 631.7,172.2 637.5,168.7 643.4,165.7 649.2,164.5 655.1,164.6 660.9,164.3 666.7,164.7 672.6,163.7 678.4,163.4 684.3,164.0 690.1,164.7 696.0,165.7 701.8,165.6 707.6,164.7 713.5,163.2 719.3,160.0 725.2,155.6 731.0,150.8 736.9,145.5 742.7,141.2 748.5,137.0 754.4,133.8 760.2,131.8 766.1,132.4 771.9,134.9 777.8,139.7 783.6,146.5 789.4,154.9 795.3,164.2 801.1,174.5 807.0,185.7 812.8,196.4 818.7,206.2 824.5,215.1 830.3,222.1 836.2,228.4 842.0,233.8 847.9,237.8 853.7,239.9 859.6,240.4 865.4,240.0 871.2,239.0 877.1,238.4 882.9,238.5 888.8,238.8 894.6,239.2 900.4,240.2 906.3,242.3 912.1,244.9 918.0,247.7 923.8,250.1 929.7,251.6 935.5,252.2 941.3,252.0 947.2,249.9 953.0,245.6 958.9,239.5 964.7,231.6 970.6,222.3 976.4,212.3 982.2,201.4 988.1,189.9 993.9,178.3 999.8,168.2 1005.6,159.2 1011.5,151.4 1017.3,146.0 1023.1,142.2 1029.0,140.0 1034.8,140.5 1040.7,142.6 1046.5,145.0 1052.4,147.1 1058.2,150.4 1064.0,153.8 1069.9,156.5 1075.7,158.3 1081.6,159.1 1087.4,157.8 1093.3,154.8 1099.1,151.7 1104.9,148.3 1110.8,144.9 1116.6,143.1 1122.5,141.8 1128.3,143.0 1134.2,146.2 1140.0,152.0" fill="none" stroke="#409cff" stroke-opacity=".45" stroke-dasharray="4 4"/>
+  <polyline class="pl" points="620.0,181.4 625.8,170.7 631.7,164.5 637.5,158.0 643.4,154.0 649.2,158.6 655.1,164.9 660.9,162.4 666.7,167.6 672.6,172.7 678.4,168.2 684.3,169.3 690.1,164.7 696.0,163.0 701.8,157.8 707.6,156.9 713.5,149.0 719.3,138.5 725.2,132.8 731.0,125.6 736.9,121.3 742.7,126.1 748.5,125.0 754.4,128.9 760.2,139.0 766.1,154.3 771.9,161.5 777.8,175.3 783.6,187.0 789.4,197.3 795.3,209.2 801.1,217.5 807.0,230.2 812.8,235.5 818.7,242.5 824.5,241.2 830.3,238.7 836.2,243.5 842.0,245.6 847.9,245.4 853.7,236.4 859.6,234.7 865.4,231.8 871.2,234.1 877.1,235.5 882.9,239.8 888.8,245.7 894.6,249.7 900.4,254.3 906.3,255.2 912.1,258.2 918.0,257.0 923.8,255.1 929.7,249.4 935.5,245.1 941.3,243.7 947.2,231.1 953.0,215.7 958.9,199.9 964.7,187.4 970.6,173.1 976.4,165.2 982.2,151.1 988.1,142.2 993.9,138.9 999.8,140.2 1005.6,134.4 1011.5,130.0 1017.3,138.4 1023.1,139.3 1029.0,145.8 1034.8,154.9 1040.7,161.3 1046.5,161.0 1052.4,158.5 1058.2,164.1 1064.0,161.0 1069.9,162.9 1075.7,155.6 1081.6,152.5 1087.4,143.2 1093.3,134.3 1099.1,132.9 1104.9,128.0 1110.8,133.8 1116.6,144.4 1122.5,151.1 1128.3,166.7 1134.2,181.7 1140.0,195.4" fill="none" stroke="#e6edf3" stroke-width="2" stroke-linejoin="round"/>
+  <g class="sg0"><circle cx="812.8" cy="235.5" r="4" fill="#2ecc71"/><polygon points="812.8,245.4 806.8,253.1 818.8,253.1" fill="#2ecc71"/><text x="812.8" y="271.4" text-anchor="middle" font-family="Consolas,'SF Mono',Menlo,monospace" font-size="10.5" font-weight="700" fill="#2ecc71">BUY</text></g>
+  <g class="sg1"><circle cx="993.9" cy="138.9" r="4" fill="#f43f5e"/><polygon points="993.9,129.0 987.9,121.3 999.9,121.3" fill="#f43f5e"/><text x="993.9" y="111.0" text-anchor="middle" font-family="Consolas,'SF Mono',Menlo,monospace" font-size="10.5" font-weight="700" fill="#f43f5e">SELL</text></g>
+  <text x="1140" y="62" text-anchor="end" font-family="Consolas,'SF Mono',Menlo,monospace" font-size="10.5" fill="#7d8590">%b &lt; 0 → BUY · %b &gt; 1 → SELL</text>
+</g>
+<rect x=".5" y=".5" width="1199" height="359" rx="18" fill="none" stroke="#24324d"/>
+</svg>
