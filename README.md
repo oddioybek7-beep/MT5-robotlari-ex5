@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://github.com/oddioybek7-beep/MT5-robotlari-ex5"><img src="rasmlar/banner.svg" width="100%" alt="MT5 savdo robotlari" /></a>
+</p>
+
 <div align="center">
 
 # 🤖 MT5 savdo robotlari
